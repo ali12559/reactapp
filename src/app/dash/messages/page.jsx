@@ -1,23 +1,23 @@
 
-"use client"
+"use client";
 
-
+import { Suspense } from 'react';
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import React from 'react'
 import { LuArrowLeft } from 'react-icons/lu'
 
-export default function page() {
-
-
+function MessagesContent() {
     const router = useRouter()
+    const searchParams = useSearchParams();
+    const from = searchParams.get("from");
+    
+    // ... all your existing logic and return (...)
         
     const back = () => {
         router.back()
     }
 
-    const searchParams = useSearchParams();
-    const from = searchParams.get("from");
 
 
     const msgnotification = [
@@ -224,4 +224,14 @@ export default function page() {
       </div>
     </div>
   )
+}
+
+export default function page() {
+return (
+    <Suspense fallback={<div>Loading Messages...</div>}>
+      <MessagesContent />
+    </Suspense>
+  )
+
+    
 }

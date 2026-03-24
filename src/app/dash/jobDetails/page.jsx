@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
@@ -9,9 +10,7 @@ import ResumePopup from "@/components/ResumePopup/page";
 import { FaChevronRight } from "react-icons/fa";
 import { TbXboxXFilled } from "react-icons/tb";
 
-
-
-export default function page() {
+function Details() {
   const router = useRouter();
   const back = () => {
     router.back();
@@ -210,4 +209,13 @@ export default function page() {
       </div>
     </div>
   );
+}
+
+
+export default function page() {
+  return (
+      <Suspense fallback={<div>Loading Messages...</div>}>
+        <Details />
+      </Suspense>
+    )
 }
